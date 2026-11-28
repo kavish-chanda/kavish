@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kavish Chanda</title>
+  <meta name="description" content="Kavish Chanda: apps, websites and tools.">
+  <style>
+    :root {
+      --bg: #06070d;
+      --acc: #8b6cff;
+      --acc2: #00d4ff;
+      --txt: #eef1ff;
+      --dim: #9aa3c2;
+      --glass: rgba(16, 19, 32, .55);
+      --line: rgba(255, 255, 255, .09)
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--txt);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      overflow: hidden;
+      display: grid;
+      place-items: center
+    }
+
+    @media(pointer:fine) {
+
+      body,
+      a,
+      button {
+        cursor: none
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font-family: inherit
+    }
+
+    #bgv {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .55
+    }
+
+    #bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%
+    }
+
+    .veil {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, transparent, rgba(6, 7, 13, .85));
+      pointer-events: none
+    }
+
+    #dot,
+    #ring {
+      position: fixed;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      z-index: 200;
+      border-radius: 50%
+    }
+
+    #dot {
+      width: 8px;
+      height: 8px;
+      margin: -4px 0 0 -4px;
+      background: var(--acc2);
+      box-shadow: 0 0 12px var(--acc2)
+    }
+
+    #ring {
+      width: 32px;
+      height: 32px;
+      margin: -16px 0 0 -16px;
+      border: 1.5px solid rgba(139, 108, 255, .8);
+      transition: width .2s, height .2s, margin .2s, background .2s
+    }
+
+    #ring.big {
+      width: 54px;
+      height: 54px;
+      margin: -27px 0 0 -27px;
+      background: rgba(139, 108, 255, .12)
+    }
+
+    @media(pointer:coarse) {
+
+      #dot,
+      #ring {
+        display: none
+      }
+    }
+
+    #enter {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      background: rgba(6, 7, 13, .8);
+      backdrop-filter: blur(18px);
+      transition: opacity .7s, visibility .7s
+    }
+
+    #enter span {
+      font-size: 22px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--dim);
+      animation: pulse 2.2s ease-in-out infinite
+    }
+
+    #enter.gone {
+      opacity: 0;
+      visibility: hidden
+    }
+
+    @keyframes pulse {
+      50% {
+        opacity: .35;
+        letter-spacing: 9px
+      }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 10;
+      opacity: 0;
+      transform: scale(.9) translateY(20px);
+      transition: opacity .8s, transform .8s cubic-bezier(.2, .9, .3, 1.2)
+    }
+
+    .stage.show {
+      opacity: 1;
+      transform: none
+    }
+
+    .card {
+      width: min(92vw, 470px);
+      background: var(--glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 30px 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 80px rgba(0, 0, 0, .55), 0 0 60px rgba(139, 108, 255, .12);
+      transition: transform .15s ease-out
+    }
+
+    .av {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px
+    }
+
+    .av::before {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: conic-gradient(var(--acc), var(--acc2), var(--acc));
+      animation: spin 5s linear infinite
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    #avatar {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a1f38, #0b0e1a) center/cover;
+      display: grid;
+      place-items: center;
+      font-size: 46px;
+      font-weight: 700;
+      border: 4px solid #0b0e1a
+    }
+
+    h1 {
+      font-size: 30px;
+      letter-spacing: .5px;
+      text-shadow: 0 0 24px rgba(139, 108, 255, .7);
+      animation: glow 3s ease-in-out infinite
+    }
+
+    @keyframes glow {
+      50% {
+        text-shadow: 0 0 38px rgba(0, 212, 255, .8)
+      }
+    }
+
+    .handle {
+      color: var(--acc2);
+      font-size: 14px;
+      margin: 2px 0 10px
+    }
+
+    .bio {
+      color: var(--dim);
+      font-size: 15px;
+      min-height: 1.5em
+    }
+
+    .cur {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--acc2);
+      margin-left: 2px;
+      vertical-align: -2px;
+      animation: blink 1s steps(1) infinite
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0
+      }
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 14px 0 18px
+    }
+
+    .badge {
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: rgba(139, 108, 255, .14);
+      border: 1px solid rgba(139, 108, 255, .4);
+      color: #cdbfff
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(0, 0, 0, .3);
+      border-radius: 13px;
+      padding: 5px;
+      margin-bottom: 14px
+    }
+
+    .tab {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--dim);
+      padding: 9px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: .2s
+    }
+
+    .tab:hover {
+      color: var(--txt)
+    }
+
+    .tab.on {
+      background: linear-gradient(120deg, var(--acc), #5b8cff);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(139, 108, 255, .5)
+    }
+
+    .pane {
+      display: none;
+      max-height: 44vh;
+      overflow-y: auto;
+      text-align: left;
+      padding-right: 2px
+    }
+
+    .pane.on {
+      display: block;
+      animation: up .35s
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+    }
+
+    .pane::-webkit-scrollbar {
+      width: 4px
+    }
+
+    .pane::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: 4px
+    }
+
+    .lnk {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      transition: .2s
+    }
+
+    .lnk:hover {
+      background: rgba(139, 108, 255, .14);
+      border-color: var(--acc);
+      transform: translateY(-2px) scale(1.01)
+    }
+
+    .lnk i {
+      font-style: normal;
+      font-size: 24px
+    }
+
+    .lnk span {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3
+    }
+
+    .lnk b {
+      font-size: 15px
+    }
+
+    .lnk small {
+      color: var(--dim);
+      font-size: 12px
+    }
+
+    .lnk em {
+      font-style: normal;
+      color: var(--dim)
+    }
+
+    .proj {
+      padding: 15px;
+      margin-bottom: 10px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      transition: .2s
+    }
+
+    .proj:hover {
+      border-color: var(--acc)
+    }
+
+    .proj h3 {
+      font-size: 16px;
+      margin-bottom: 3px
+    }
+
+    .proj p {
+      color: var(--dim);
+      font-size: 13px;
+      margin-bottom: 9px
+    }
+
+    .proj .tg {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px
+    }
+
+    .proj .tg span {
+      font-size: 11px;
+      color: var(--acc2);
+      background: rgba(0, 212, 255, .08);
+      border-radius: 6px;
+      padding: 2px 8px
+    }
+
+    .proj .ac {
+      display: flex;
+      gap: 8px
+    }
+
+    .proj .ac a,
+    .proj .ac em {
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-style: normal;
+      transition: .2s
+    }
+
+    .proj .ac a:hover {
+      border-color: var(--acc2);
+      color: var(--acc2)
+    }
+
+    .proj .ac em {
+      color: var(--dim);
+      border-style: dashed
+    }
+
+    .about p {
+      color: var(--dim);
+      font-size: 14px;
+      margin-bottom: 12px
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px
+    }
+
+    .skills span {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--line);
+      transition: .2s
+    }
+
+    .skills span:hover {
+      border-color: var(--acc);
+      color: var(--acc)
+    }
+
+    .foot {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #5d6685;
+      letter-spacing: 1px
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+
+    body.hasdock {
+      padding-bottom: 96px
+    }
+
+    .dock {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      width: min(96vw, 800px);
+      z-index: 50
+    }
+
+    .dock[hidden] {
+      display: none
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 10px 16px;
+      box-shadow: 0 10px 50px rgba(0, 0, 0, .6)
+    }
+
+    .disc {
+      flex: none;
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: conic-gradient(var(--acc), var(--acc2), var(--acc)) center/cover;
+      border: 3px solid #0b0e1a
+    }
+
+    .disc::after {
+      content: "";
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 9px;
+      height: 9px;
+      margin: -4.5px;
+      border-radius: 50%;
+      background: #0b0e1a
+    }
+
+    .dock.playing .disc {
+      animation: spin 4s linear infinite
+    }
+
+    .meta {
+      flex: none;
+      width: 150px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3
+    }
+
+    .meta b,
+    .meta small {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis
+    }
+
+    .meta b {
+      font-size: 14px
+    }
+
+    .meta small {
+      color: var(--dim);
+      font-size: 12px
+    }
+
+    .ctl {
+      display: flex;
+      gap: 4px;
+      align-items: center
+    }
+
+    .ctl button,
+    .bar>button {
+      border: 0;
+      background: transparent;
+      color: var(--txt);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 15px;
+      transition: .2s
+    }
+
+    .ctl button:hover,
+    .bar>button:hover {
+      background: rgba(255, 255, 255, .09)
+    }
+
+    .ctl .main {
+      background: var(--acc);
+      width: 38px;
+      height: 38px
+    }
+
+    .ctl .main:hover {
+      background: var(--acc)
+    }
+
+    .ctl button.on {
+      color: var(--acc2)
+    }
+
+    .seek {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--dim);
+      min-width: 0
+    }
+
+    .seek input {
+      flex: 1;
+      min-width: 60px;
+      accent-color: var(--acc)
+    }
+
+    .vis {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 28px;
+      width: 58px
+    }
+
+    .vis i {
+      flex: 1;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(var(--acc2), var(--acc))
+    }
+
+    #vol {
+      width: 64px;
+      accent-color: var(--acc)
+    }
+
+    .list {
+      display: none;
+      max-height: 40vh;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      background: var(--glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 8px
+    }
+
+    .list.open {
+      display: block;
+      animation: up .3s
+    }
+
+    .list::-webkit-scrollbar {
+      width: 4px
+    }
+
+    .list::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: 4px
+    }
+
+    .trk {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 12px;
+      border: 0;
+      background: transparent;
+      color: var(--txt);
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      transition: .2s
+    }
+
+    .trk:hover {
+      background: rgba(255, 255, 255, .06)
+    }
+
+    .trk.on {
+      background: rgba(139, 108, 255, .18)
+    }
+
+    .trk i {
+      font-style: normal;
+      color: var(--dim);
+      width: 20px;
+      font-size: 12px
+    }
+
+    .trk span {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3
+    }
+
+    .trk small {
+      color: var(--dim);
+      font-size: 12px
+    }
+
+    .trk em {
+      font-style: normal;
+      color: var(--acc2);
+      opacity: 0
+    }
+
+    .trk.on em {
+      opacity: 1
+    }
+
+    @media(max-width:640px) {
+
+      .vis,
+      #vol,
+      .seek span {
+        display: none
+      }
+
+      .meta {
+        width: 92px
+      }
+
+      .bar {
+        gap: 10px;
+        padding: 10px 12px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="bg"></canvas>
+  <div class="veil"></div>
+  <div id="dot"></div>
+  <div id="ring"></div>
+  <div id="enter"><span>click to enter</span></div>
+
+  <main class="stage" id="stage">
+    <div class="card" id="card">
+      <div class="av">
+        <div id="avatar"></div>
+      </div>
+      <h1 id="name"></h1>
+      <div class="handle" id="handle"></div>
+      <div class="bio"><span id="typed"></span><i class="cur"></i></div>
+      <div class="badges" id="badges"></div>
+      <div class="tabs">
+        <button class="tab on" data-p="links">LINKS</button>
+        <button class="tab" data-p="projects">PROJECTS</button>
+        <button class="tab" data-p="about">ABOUT</button>
+      </div>
+      <div class="pane on" id="p-links"></div>
+      <div class="pane" id="p-projects"></div>
+      <div class="pane about" id="p-about"></div>
+      <div class="foot" id="foot"></div>
+    </div>
+  </main>
+
+  <div class="dock" id="dock" hidden>
+    <div class="list" id="list"></div>
+    <div class="bar">
+      <div class="disc" id="disc"></div>
+      <div class="meta"><b id="tt"></b><small id="ta"></small></div>
+      <div class="ctl"><button id="shuf" title="Shuffle">🔀</button><button id="prev" title="Previous">⏮</button><button
+          id="pp" class="main" title="Play / pause">▶</button><button id="next" title="Next">⏭</button></div>
+      <div class="seek"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span
+          id="dur">0:00</span></div>
+      <div class="vis" id="vis"></div>
+      <input id="vol" type="range" min="0" max="1" step=".05" value=".5" title="Volume">
+      <button id="lst" title="Playlist">☰</button>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      name: "Kavish Chanda",
+      handle: "@kavish-chanda",
+      avatar: "",
+      video: "",
+      playlist: [
+        {title:"From the Start", artist:"Laufey", src:"laufey- From The Start(Lyrics) - Dan Music.mp3", cover:"ab67616d00001e0274c732f8aa00ccbb3d17d96.jpg"}
+      ],
+      email: "tc.kchanda21@gmail.com",
+      bio: ["builder of apps and websites", "tinkering with local AI", "teaching myself new things"],
+      badges: ["Builder", "Jarvis creator"],
+      links: [
+        { icon: "🐙", label: "GitHub", sub: "kavish-chanda", url: "https://github.com/kavish-chanda" },
+        { icon: "🤖", label: "Jarvis", sub: "Voice assistant for Windows", url: "https://kavish-chanda.github.io/jarvis/" }
+      ],
+      about: [
+        "I like building things people can actually use: a homework tracker that keeps assignments in order, a cookbook that feels alive, and a voice assistant that runs on its own AI.",
+        "I teach myself new tools by making real projects, and I keep going until the details feel right."
+      ],
+      skills: ["HTML", "CSS", "JavaScript", "Python", "Local AI (Ollama)", "GitHub Pages", "UI design"],
+      projects: [
+        { icon: "🤖", name: "Jarvis", desc: "A voice assistant for Windows. Say its name once, then just talk. Opens apps, answers with a local AI, and has a module store.", tags: ["Python", "Ollama"], live: "https://kavish-chanda.github.io/jarvis/", code: "https://github.com/kavish-chanda/jarvis" },
+        { icon: "📚", name: "Due Soon", desc: "A homework tracker that sorts assignments by what is due next and saves them in your browser.", tags: ["HTML", "CSS", "JavaScript"], live: "", code: "" },
+        { icon: "🍳", name: "Realm of Recipes", desc: "An animated digital cookbook website where recipes come to life.", tags: ["HTML", "CSS", "JavaScript"], live: "", code: "" },
+        { icon: "😴", name: "Sleep Channel", desc: "A sleep timer for YouTube channels and songs.", tags: ["JavaScript", "GitHub Pages"], live: "", code: "" }
+      ]
+    };
+
+    const $ = s => document.querySelector(s);
+    const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e };
+
+    $("#name").textContent = CONFIG.name;
+    $("#handle").textContent = CONFIG.handle;
+    $("#foot").textContent = "© " + new Date().getFullYear() + " " + CONFIG.name.toUpperCase();
+    if (CONFIG.avatar) $("#avatar").style.backgroundImage = "url('" + CONFIG.avatar + "')"; else $("#avatar").textContent = CONFIG.name[0];
+    CONFIG.badges.forEach(b => $("#badges").appendChild(el("span", "badge", b)));
+
+    const links = [...CONFIG.links];
+    if (CONFIG.email) links.push({ icon: "✉️", label: "Email", sub: CONFIG.email, url: "mailto:" + CONFIG.email });
+    links.forEach(l => {
+      const a = el("a", "lnk", "<i>" + l.icon + "</i><span><b>" + l.label + "</b><small>" + l.sub + "</small></span><em>↗</em>");
+      a.href = l.url; if (!l.url.startsWith("mailto")) { a.target = "_blank"; a.rel = "noopener" } $("#p-links").appendChild(a)
+    });
+
+    CONFIG.projects.forEach(p => {
+      const d = el("div", "proj", "<h3>" + p.icon + " " + p.name + "</h3><p>" + p.desc + "</p><div class='tg'>" + p.tags.map(t => "<span>" + t + "</span>").join("") + "</div>");
+      const ac = el("div", "ac");
+      if (p.live) { const a = el("a", "", 'Live ↗'); a.href = p.live; a.target = "_blank"; a.rel = "noopener"; ac.appendChild(a) }
+      if (p.code) { const a = el("a", "", 'Code ↗'); a.href = p.code; a.target = "_blank"; a.rel = "noopener"; ac.appendChild(a) }
+      if (!p.live && !p.code) ac.appendChild(el("em", "", "Link coming soon"));
+      d.appendChild(ac); $("#p-projects").appendChild(d)
+    });
+
+    CONFIG.about.forEach(t => $("#p-about").appendChild(el("p", "", t)));
+    const sk = el("div", "skills"); CONFIG.skills.forEach(s => sk.appendChild(el("span", "", s))); $("#p-about").appendChild(sk);
+
+    document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+      document.querySelectorAll(".tab,.pane").forEach(x => x.classList.remove("on"));
+      t.classList.add("on"); $("#p-" + t.dataset.p).classList.add("on")
+    });
+
+    const PL = CONFIG.playlist;
+    if (PL.length) {
+      document.body.classList.add("hasdock"); $("#dock").hidden = false;
+      const aud = new Audio(); aud.volume = .5; aud.preload = "metadata";
+      let idx = 0, shuffle = false, an = null, data = null;
+      const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
+      const vis = $("#vis"); for (let i = 0; i < 10; i++)vis.appendChild(document.createElement("i"));
+      PL.forEach((t, i) => { const r = el("button", "trk", "<i>" + (i + 1) + "</i><span><b>" + t.title + "</b><small>" + (t.artist || "") + "</small></span><em>♪</em>"); r.onclick = () => play(i); $("#list").appendChild(r) });
+      function load(i) {
+        idx = (i + PL.length) % PL.length; const t = PL[idx]; aud.src = t.src;
+        $("#tt").textContent = t.title; $("#ta").textContent = t.artist || "";
+        $("#disc").style.backgroundImage = t.cover ? "url('" + t.cover + "')" : "";
+        document.querySelectorAll(".trk").forEach((r, k) => r.classList.toggle("on", k === idx))
+      }
+      function play(i) { load(i); aud.play().catch(() => { }) }
+      function nextIdx() { if (!shuffle || PL.length < 2) return idx + 1; let n; do { n = Math.floor(Math.random() * PL.length) } while (n === idx); return n }
+      function initAnalyser() {
+        if (an || !/^https?:$/.test(location.protocol)) return;
+        try {
+          const ac = new (window.AudioContext || window.webkitAudioContext)(), src = ac.createMediaElementSource(aud);
+          an = ac.createAnalyser(); an.fftSize = 32; src.connect(an); an.connect(ac.destination); data = new Uint8Array(an.frequencyBinCount)
+        } catch (e) { an = null }
+      }
+      aud.onplay = () => { initAnalyser(); $("#pp").textContent = "❚❚"; $("#dock").classList.add("playing") };
+      aud.onpause = () => { $("#pp").textContent = "▶"; $("#dock").classList.remove("playing") };
+      aud.onended = () => play(nextIdx());
+      aud.ontimeupdate = () => { if (aud.duration) { $("#seek").value = aud.currentTime / aud.duration * 1000; $("#cur").textContent = fmt(aud.currentTime); $("#dur").textContent = fmt(aud.duration) } };
+      $("#seek").oninput = e => { if (aud.duration) aud.currentTime = e.target.value / 1000 * aud.duration };
+      $("#pp").onclick = () => { aud.paused ? aud.play().catch(() => { }) : aud.pause() };
+      $("#next").onclick = () => play(nextIdx());
+      $("#prev").onclick = () => { aud.currentTime > 3 ? (aud.currentTime = 0) : play(idx - 1) };
+      $("#shuf").onclick = () => { shuffle = !shuffle; $("#shuf").classList.toggle("on", shuffle) };
+      $("#lst").onclick = () => $("#list").classList.toggle("open");
+      $("#vol").oninput = e => { aud.volume = e.target.value };
+      (function bars() {
+        const bs = vis.children, t = performance.now() / 1000, playing = !aud.paused;
+        if (an && playing) an.getByteFrequencyData(data);
+        for (let i = 0; i < bs.length; i++) {
+          const v = playing ? (an ? data[i] / 255 : .25 + .75 * Math.abs(Math.sin(t * 4 + i * .9) * Math.sin(t * 2.3 + i))) : 0;
+          bs[i].style.height = 3 + v * 25 + "px"
+        }
+        requestAnimationFrame(bars)
+      })();
+      load(0); aud.play().catch(() => { });
+      window.startMusic = () => { if (aud.paused) { aud.currentTime = 0; aud.play().catch(() => { }) } };
+    }
+    if (CONFIG.video) { const v = el("video"); v.id = "bgv"; v.src = CONFIG.video; v.autoplay = v.loop = v.muted = v.playsInline = true; document.body.prepend(v) }
+
+    let line = 0, pos = 0, erasing = false;
+    function typeBio() {
+      const w = CONFIG.bio[line]; $("#typed").textContent = w.slice(0, pos);
+      if (!erasing && pos === w.length) { erasing = true; return setTimeout(typeBio, 1700) }
+      if (erasing && pos === 0) { erasing = false; line = (line + 1) % CONFIG.bio.length }
+      pos += erasing ? -1 : 1; setTimeout(typeBio, erasing ? 30 : 65)
+    }
+
+    $("#enter").onclick = () => {
+      $("#enter").classList.add("gone"); $("#stage").classList.add("show"); typeBio();
+      if (window.startMusic) window.startMusic()
+    };
+
+    let ti = 0, td = 1;
+    setInterval(() => { ti += td; document.title = CONFIG.name.slice(0, ti) || "_"; if (ti >= CONFIG.name.length + 3 || ti <= 0) td *= -1 }, 330);
+
+    const dot = $("#dot"), ring = $("#ring"), card = $("#card");
+    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+    addEventListener("mousemove", e => {
+      mx = e.clientX; my = e.clientY; dot.style.transform = "translate(" + mx + "px," + my + "px)";
+      const x = mx / innerWidth - .5, y = my / innerHeight - .5;
+      card.style.transform = "perspective(900px) rotateY(" + x * 9 + "deg) rotateX(" + -y * 9 + "deg)"
+    });
+    document.addEventListener("mouseover", e => ring.classList.toggle("big", !!(e.target.closest && e.target.closest("a,button"))));
+    (function loop() { rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.transform = "translate(" + rx + "px," + ry + "px)"; requestAnimationFrame(loop) })();
+
+    const cv = $("#bg"), ctx = cv.getContext("2d");
+    let w, h, P = [], B = [];
+    function fit() {
+      const d = devicePixelRatio || 1; w = innerWidth; h = innerHeight; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      P = Array.from({ length: Math.min(110, Math.floor(w * h / 13000)) }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 }))
+    }
+    addEventListener("resize", fit); fit();
+    addEventListener("click", e => { for (let i = 0; i < 14; i++) { const a = Math.random() * 6.28, s = 1 + Math.random() * 3; B.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: 1 }) } });
+    let t0 = 0;
+    (function frame() {
+      t0 += .004;
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, "hsl(" + (250 + Math.sin(t0) * 25) + ",60%,7%)"); g.addColorStop(1, "hsl(" + (200 + Math.cos(t0) * 25) + ",70%,5%)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      P.forEach(p => {
+        p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
+        const dx = mx - p.x, dy = my - p.y, d = Math.hypot(dx, dy); if (d < 150) { p.x += dx * .01; p.y += dy * .01 }
+        ctx.fillStyle = "rgba(160,140,255,.75)"; ctx.beginPath(); ctx.arc(p.x, p.y, 1.7, 0, 7); ctx.fill()
+      });
+      for (let i = 0; i < P.length; i++)for (let k = i + 1; k < P.length; k++) {
+        const d = Math.hypot(P[i].x - P[k].x, P[i].y - P[k].y);
+        if (d < 115) { ctx.strokeStyle = "rgba(139,108,255," + (1 - d / 115) * .3 + ")"; ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[k].x, P[k].y); ctx.stroke() }
+      }
+      B = B.filter(b => b.l > 0);
+      B.forEach(b => { b.x += b.vx; b.y += b.vy; b.vy += .06; b.l -= .025; ctx.fillStyle = "rgba(0,212,255," + b.l + ")"; ctx.beginPath(); ctx.arc(b.x, b.y, 2.2 * b.l + .5, 0, 7); ctx.fill() });
+      requestAnimationFrame(frame)
+    })();
+
+    let keys = "";
+    addEventListener("keydown", e => {
+      keys = (keys + e.key.toLowerCase()).slice(-6);
+      if (keys === "jarvis" && "speechSynthesis" in window) { const u = new SpeechSynthesisUtterance("Hello. Kavish built this page, and me too."); u.pitch = .9; speechSynthesis.speak(u) }
+    });
+  </script>
+</body>
+
+</html>
