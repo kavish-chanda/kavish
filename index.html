@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kavish Chanda</title>
   <meta name="description" content="Kavish Chanda: apps, websites and tools.">
+  <link rel="icon" href="avatar.webp">
   <style>
     :root {
       --bg: #06070d;
@@ -478,6 +479,138 @@
       }
     }
 
+    .sdot {
+      display: none;
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #747f8d;
+      border: 4px solid #0b0e1a;
+      z-index: 2;
+      transition: background .4s
+    }
+
+    .sdot.online,
+    .sdot.idle,
+    .sdot.dnd,
+    .sdot.offline {
+      display: block
+    }
+
+    .sdot.online {
+      background: #23a55a
+    }
+
+    .sdot.idle {
+      background: #f0b232
+    }
+
+    .sdot.dnd {
+      background: #f23f43
+    }
+
+    .dstat {
+      display: flex;
+      gap: 7px;
+      justify-content: center;
+      align-items: center;
+      font-size: 13px;
+      color: var(--dim);
+      margin: -2px 0 12px
+    }
+
+    .dstat[hidden] {
+      display: none
+    }
+
+    .dstat::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #747f8d;
+      flex: none
+    }
+
+    .dstat.online::before {
+      background: #23a55a;
+      box-shadow: 0 0 8px #23a55a
+    }
+
+    .dstat.idle::before {
+      background: #f0b232
+    }
+
+    .dstat.dnd::before {
+      background: #f23f43
+    }
+
+    .act {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      text-align: left;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      animation: up .4s
+    }
+
+    .act[hidden] {
+      display: none
+    }
+
+    .act img,
+    .act .ph {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex: none
+    }
+
+    .act .ph {
+      background: rgba(139, 108, 255, .2);
+      display: grid;
+      place-items: center;
+      font-size: 22px
+    }
+
+    .act div {
+      min-width: 0;
+      line-height: 1.35
+    }
+
+    .act small {
+      display: block;
+      color: var(--acc2);
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase
+    }
+
+    .act b,
+    .act span {
+      display: block;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis
+    }
+
+    .act b {
+      font-size: 14px
+    }
+
+    .act span {
+      color: var(--dim);
+      font-size: 12px
+    }
+
     body.hasdock {
       padding-bottom: 96px
     }
@@ -740,10 +873,12 @@
   <main class="stage" id="stage">
     <div class="card" id="card">
       <div class="av">
-        <div id="avatar"></div>
+        <div id="avatar"></div><span class="sdot" id="sdot"></span>
       </div>
       <h1 id="name"></h1>
       <div class="handle" id="handle"></div>
+      <div class="dstat" id="dstat" hidden></div>
+      <div class="act" id="act" hidden></div>
       <div class="bio"><span id="typed"></span><i class="cur"></i></div>
       <div class="badges" id="badges"></div>
       <div class="tabs">
@@ -777,12 +912,16 @@
     const CONFIG = {
       name: "Kavish Chanda",
       handle: "@kavish-chanda",
-      avatar: "",
+      avatar: "avatar.webp",
+      discordId: "1157897833488330864",
       video: "",
       playlist: [
-        {title:"From the Start", artist:"Laufey", src:"laufey- From The Start(Lyrics) - Dan Music.mp3", cover:"ab67616d00001e0274c732f8aa00ccbb3d17d96.jpg"}
+        { title: "From The Start", artist: "Laufey", src: "from-the-start.mp3", cover: "cover-from-the-start.jpg" },
+        { title: "LOT OF ME", artist: "Lil Tecca", src: "lot-of-me.mp3", cover: "cover-lot-of-me.jpg" },
+        { title: "Charlie’s Inferno", artist: "That Handsome Devil", src: "charlies-inferno.mp3", cover: "cover-charlies-inferno.jpg" },
+        { title: "Jane", artist: "The Long Faces", src: "jane.mp3", cover: "cover-jane.jpg" }
       ],
-      email: "tc.kchanda21@gmail.com",
+      email: "",
       bio: ["builder of apps and websites", "tinkering with local AI", "teaching myself new things"],
       badges: ["Builder", "Jarvis creator"],
       links: [
@@ -796,9 +935,9 @@
       skills: ["HTML", "CSS", "JavaScript", "Python", "Local AI (Ollama)", "GitHub Pages", "UI design"],
       projects: [
         { icon: "🤖", name: "Jarvis", desc: "A voice assistant for Windows. Say its name once, then just talk. Opens apps, answers with a local AI, and has a module store.", tags: ["Python", "Ollama"], live: "https://kavish-chanda.github.io/jarvis/", code: "https://github.com/kavish-chanda/jarvis" },
-        { icon: "📚", name: "Due Soon", desc: "A homework tracker that sorts assignments by what is due next and saves them in your browser.", tags: ["HTML", "CSS", "JavaScript"], live: "", code: "" },
-        { icon: "🍳", name: "Realm of Recipes", desc: "An animated digital cookbook website where recipes come to life.", tags: ["HTML", "CSS", "JavaScript"], live: "", code: "" },
-        { icon: "😴", name: "Sleep Channel", desc: "A sleep timer for YouTube channels and songs.", tags: ["JavaScript", "GitHub Pages"], live: "", code: "" }
+        { icon: "📚", name: "Due Soon", desc: "A homework tracker that sorts assignments by what is due next and saves them in your browser.", tags: ["HTML", "CSS", "JavaScript"], live: "https://kavish-chanda.github.io/Due-Soon", code: "https://github.com/kavish-chanda/Due-Soon" },
+        { icon: "🍳", name: "Realm of Recipes", desc: "An animated digital cookbook website where recipes come to life.", tags: ["HTML", "CSS", "JavaScript"], live: "https://kavish-chanda.github.io/The-Realm-of-Recipes/", code: "https://github.com/kavish-chanda/The-Realm-of-Recipes" },
+        { icon: "😴", name: "Sleep Channel", desc: "A sleep timer for YouTube channels and songs.", tags: ["JavaScript", "GitHub Pages"], live: "https://kavish-chanda.github.io/the-sleep-tool", code: "https://github.com/kavish-chanda/the-sleep-tool" }
       ]
     };
 
@@ -936,6 +1075,37 @@
       B.forEach(b => { b.x += b.vx; b.y += b.vy; b.vy += .06; b.l -= .025; ctx.fillStyle = "rgba(0,212,255," + b.l + ")"; ctx.beginPath(); ctx.arc(b.x, b.y, 2.2 * b.l + .5, 0, 7); ctx.fill() });
       requestAnimationFrame(frame)
     })();
+
+    const STATUS = { online: "Online", idle: "Idle", dnd: "Do not disturb", offline: "Offline" };
+    const VERB = { 0: "Playing", 1: "Streaming", 2: "Listening to", 3: "Watching", 5: "Competing in" };
+    function setAct(kind, title, sub, img, icon) {
+      const a = $("#act"); a.textContent = "";
+      let pic; if (img) { pic = document.createElement("img"); pic.src = img; pic.alt = "" } else { pic = el("div", "ph"); pic.textContent = icon }
+      const box = document.createElement("div");
+      [["small", kind], ["b", title], ["span", sub]].forEach(([t, x]) => { if (!x && t === "span") return; const n = document.createElement(t); n.textContent = x; box.appendChild(n) });
+      a.appendChild(pic); a.appendChild(box); a.hidden = false
+    }
+    async function discord() {
+      if (!CONFIG.discordId) return;
+      try {
+        const j = await (await fetch("https://api.lanyard.rest/v1/users/" + CONFIG.discordId)).json();
+        if (!j.success) return;
+        const d = j.data, u = d.discord_user, st = d.discord_status || "offline";
+        if (u && u.avatar) { $("#avatar").textContent = ""; $("#avatar").style.backgroundImage = "url('https://cdn.discordapp.com/avatars/" + u.id + "/" + u.avatar + "." + (u.avatar.startsWith("a_") ? "gif" : "png") + "?size=256')" }
+        $("#sdot").className = "sdot " + st;
+        const custom = d.activities.find(a => a.type === 4);
+        const bar = $("#dstat"); bar.hidden = false; bar.className = "dstat " + st;
+        bar.textContent = (STATUS[st] || "Offline") + (custom && custom.state ? " · " + ((custom.emoji && !custom.emoji.id && custom.emoji.name) ? custom.emoji.name + " " : "") + custom.state : "");
+        const game = d.activities.find(a => a.type !== 4 && a.name !== "Spotify");
+        if (d.listening_to_spotify && d.spotify) setAct("Listening to Spotify", d.spotify.song, d.spotify.artist, d.spotify.album_art_url, "🎵");
+        else if (game) {
+          const big = game.assets && game.assets.large_image, img = (big && game.application_id && !big.startsWith("mp:")) ? "https://cdn.discordapp.com/app-assets/" + game.application_id + "/" + big + ".png" : "";
+          setAct(VERB[game.type] || "Playing", game.name, game.details || game.state || "", img, "🎮")
+        }
+        else $("#act").hidden = true;
+      } catch (e) { }
+    }
+    discord(); setInterval(discord, 20000);
 
     let keys = "";
     addEventListener("keydown", e => {
